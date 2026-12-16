@@ -14,11 +14,18 @@ function button(parent,label,fn){
  const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;
  b.style.cssText='font:500 14px system-ui;background:#213e37;color:white;padding:11px 14px;border:0;border-radius:6px;cursor:pointer;flex:1;letter-spacing:normal;text-transform:none';parent.append(b);return b;
 }
-const open=button(panel,'Cookies',()=>{display(true);reject.focus()});
+const open=button(panel,en?'Cookie settings':'Configurar cookies',()=>{display(true);reject.focus()});
 const reject=button(row,en?'Reject':'Rechazar',()=>choose(false));
 button(row,en?'Accept':'Aceptar',()=>choose(true));
 panel.append(box);document.body.append(panel);
-function display(show){box.style.display=show?'block':'none';open.style.display=show?'none':'block'}
+function display(show){
+ panel.dataset.show=String(show);
+ panel.style.position=show?'fixed':'static';
+ panel.style.margin=show?'0':'12px auto';
+ open.style.margin='0 auto';
+ if(!show&&document.querySelector('footer'))document.querySelector('footer').before(panel);
+ if(show)document.body.append(panel);
+ box.style.display=show?'block':'none';open.style.display=show?'none':'block'}
 function read(){try{const [state,end]=localStorage.getItem(key).split('|');return Number(end)>Date.now()&&['yes','no'].includes(state)?state:null}catch{return null}}
 let active=false;
 function stop(){

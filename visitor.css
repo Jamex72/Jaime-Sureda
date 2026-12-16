@@ -1,0 +1,75 @@
+html{scroll-padding-top:82px}
+.js-actions,.js-steps,.js-dock{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.js-actions a,.js-steps a,.js-dock a{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:10px 18px;font:600 14px/1.3 system-ui,sans-serif;letter-spacing:.015em;text-decoration:none;border:1px solid #fff9;border-radius:4px;color:#fff;background:#172b24e8;text-shadow:none;box-sizing:border-box}
+.js-actions a:first-child,.js-steps a:first-child,.js-dock a:last-child{background:#fffaf0;color:#18342b}
+.js-actions a:hover,.js-steps a:hover,.js-dock a:hover{text-decoration:underline;text-underline-offset:4px}
+.js-actions,.js-steps{margin-top:22px}
+.js-dock{display:none}
+.js-home .hero .hero-shade,.js-flat .hero .hero-shade,.js-flat .hero .shade,.js-list .hero .hero-shade{background:linear-gradient(90deg,#08160ed9,rgba(8,22,14,.36) 80%),linear-gradient(0deg,#08160e99,transparent 65%)}
+.js-home .hero .hero-copy,.js-flat .hero .hero-copy,.js-flat .hero .hero-content{color:white;text-shadow:0 1px 5px #0005}
+.js-flat .hero .hero-price{color:white;text-shadow:0 1px 4px #0009}
+.js-flat .hero .previous-price{font-size:16px!important;opacity:.86}
+.js-flat .hero .hero-facts span,.js-home .property-card .eyebrow,.js-flat .hero .eyebrow{font-size:12px!important}
+.js-home .home-paths .home-paths-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.js-home .properties{padding-block:clamp(36px,5vw,76px)}
+.js-home .section-top{margin-bottom:28px}
+.js-home .property-card img{filter:brightness(.83)}
+.js-list .listing-panel{display:block!important;margin-top:30px}
+.js-list .hero{min-height:clamp(390px,58svh,640px);height:auto}
+.js-list .listings{padding-block:44px}
+.js-list .listings-heading{margin-bottom:24px}
+.js-list .listing-subsection-heading{margin:18px 0}
+.js-flat .section{padding-block:clamp(42px,5vw,75px)}
+.js-flat .feature,.js-flat .feature-image{height:55svh}
+.js-flat .hero .hero-name{font-size:clamp(18px,2vw,29px)}
+.js-flat .hero .hero-sub{max-width:38ch}
+.js-flat .hero .hero-price strong{font-size:clamp(28px,3vw,46px)}
+.js-flat .hero .hero-content,.js-flat .hero .hero-copy{padding-bottom:7vh}
+.js-flat .hero .property-seo-title{font-size:clamp(38px,4.7vw,74px)!important}
+.js-flat .js-steps{max-width:52vw}
+.js-flat .gallery-grid button{min-height:0}
+body .nav.menu-open nav{max-height:calc(100dvh - 76px);overflow:auto}
+.nav #site-nav a{white-space:nowrap}
+@media(min-width:761px) and (max-width:1080px){body .nav #site-nav{gap:12px}body .nav #site-nav a{font-size:12px;letter-spacing:0}body .nav{padding-inline:3vw}}
+@media(max-width:760px){
+html{scroll-padding-top:70px}
+.js-flat{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+.js-dock{display:flex;position:fixed;inset:auto 0 0;z-index:18;background:#172b24;padding:9px 12px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px #0002}
+.js-dock a{flex:1;padding:10px 5px}
+body.menu-open .js-dock,body:has(dialog[open]) .js-dock,body:has(#js-consent[data-show="true"]) .js-dock{display:none}
+.js-home .hero{min-height:clamp(540px,76svh,700px);height:auto}
+.js-home .hero .hero-copy{padding:104px 7vw 96px}
+.js-home .home-paths .home-paths-grid{grid-template-columns:1fr!important}
+.js-home .home-paths .home-path-card{min-height:0;padding:24px}
+.js-home .properties .section-top{gap:14px;margin-bottom:24px}
+.js-home .properties .section-top p[data-i18n="propertiesBody"]{margin-top:10px}
+.js-home .hero .hero-copy h1{font-size:clamp(34px,9vw,48px)!important}
+.js-home .hero .hero-copy p[data-i18n="heroBody"]{font-size:16px;line-height:1.55}
+.js-actions a{padding:10px 14px}
+.js-flat .hero{min-height:calc(100svh - 64px);padding:94px 0 25px;box-sizing:border-box}
+.js-flat .hero .hero-content,.js-flat .hero .hero-copy{padding:0 6vw}
+.js-flat .hero .property-seo-title{font-size:clamp(31px,8.5vw,44px)!important;margin:12px 0;line-height:1.1}
+.js-flat .hero .hero-sub{font-size:18px;line-height:1.4;margin:14px 0}
+.js-flat .hero .hero-name{margin:12px 0}
+.js-flat .hero .hero-facts{margin:15px 0;gap:8px;flex-wrap:wrap}
+.js-flat .hero .hero-facts span{font-size:11px!important;letter-spacing:.05em}
+.js-flat .hero .hero-price{margin:18px 6vw 0;padding-top:12px;width:88%;gap:6px}
+.js-flat .js-steps{max-width:none;gap:6px;margin-top:16px}
+.js-steps a{padding:9px 10px;font-size:13px}
+.js-flat .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:40vw;gap:7px}
+.js-flat .gallery-grid>*{grid-column:auto!important;grid-row:auto!important;height:100%}
+.js-flat .feature,.js-flat .feature-image{height:43svh;min-height:0}
+.js-flat .intro,.js-flat .details,.js-flat .contact,.js-flat .plan,.js-flat .story,.js-flat .split-story{min-height:0;gap:24px}
+.js-flat .section{padding-block:36px}
+.js-flat .section-head{margin-bottom:20px}
+.js-flat .contact .contact-copy{padding:58px 7vw}
+.js-flat .plan-image{height:260px}
+.js-flat .pan-project{padding-block:36px}
+.js-flat .hero .hero-shade,.js-flat .hero .shade,.js-home .hero .hero-shade{background:linear-gradient(180deg,#0d1d1666,#0b1912b8 72%,#091911c9)}
+.js-list .hero .hero-copy{padding-block:110px 48px}
+.js-list .listings-heading{gap:14px}
+.js-list .listing-subsection-heading{flex-wrap:wrap}
+}
+.js-search{padding:36px 7vw;background:#f3efe7;color:#18342b}.js-search h2{font-size:clamp(28px,4vw,48px)}.js-search p{margin:14px 0}.js-search a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+.js-home .hero .hero-copy{max-width:880px}.js-home .site-footer>a{color:inherit}
+@media(max-width:760px){.js-home .site-footer{display:flex;flex-wrap:wrap;justify-content:center;gap:15px}.js-flat .hero .hero-price .price-pair{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.js-flat .hero .hero-price .price-pair strong{font-size:30px!important}.js-flat .hero .hero-price .price-pair s{font-size:16px!important}}
