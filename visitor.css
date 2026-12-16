@@ -73,3 +73,22 @@ body.menu-open .js-dock,body:has(dialog[open]) .js-dock,body:has(#js-consent[dat
 .js-search{padding:36px 7vw;background:#f3efe7;color:#18342b}.js-search h2{font-size:clamp(28px,4vw,48px)}.js-search p{margin:14px 0}.js-search a{color:inherit;text-decoration:underline;text-underline-offset:4px}
 .js-home .hero .hero-copy{max-width:880px}.js-home .site-footer>a{color:inherit}
 @media(max-width:760px){.js-home .site-footer{display:flex;flex-wrap:wrap;justify-content:center;gap:15px}.js-flat .hero .hero-price .price-pair{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.js-flat .hero .hero-price .price-pair strong{font-size:30px!important}.js-flat .hero .hero-price .price-pair s{font-size:16px!important}}
+.nav .js-lang{display:inline-flex!important;align-items:center;justify-content:center;flex:none;width:38px;height:38px;border:1px solid currentColor;color:inherit;font:600 12px system-ui;text-decoration:none;border-radius:50%;margin-left:10px}
+@media(max-width:760px){
+.js-flat .split-image,.js-flat .story-image{height:clamp(210px,66vw,340px);min-height:0;overflow:hidden}
+.js-flat .split-copy,.js-flat .story-copy{padding:10px 7vw 34px}
+.js-flat .split-copy ul,.js-flat .story-copy ul{margin:18px 0}
+.js-flat .split-copy li,.js-flat .story-copy li{padding:9px 0}
+.js-flat .intro-grid{gap:16px}
+.js-flat .hero .hero-facts{line-height:1.55}
+.js-flat .js-steps a{padding:9px 8px}
+.js-flat .js-steps a:last-child{padding-inline:7px}
+.js-flat .js-steps{gap:5px}
+.js-flat .intro h2,.js-flat .section-head h2,.js-flat .details h2,.js-flat .plan h2,.js-flat .contact h2,.js-flat .split-copy h2,.js-flat .story-copy h2{font-size:clamp(32px,9vw,40px);line-height:1.1}
+.js-flat .section-head>p{margin-top:12px}
+.js-flat .contact .contact-actions{margin-block:20px}
+.js-flat .contact .contact-copy{padding-block:42px}
+.js-flat .section{padding-block:30px}
+.js-flat .pan-project{padding-block:28px}
+.js-flat .feature,.js-flat .feature-image{height:35svh;min-height:230px}
+}
