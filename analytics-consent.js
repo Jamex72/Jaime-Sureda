@@ -2,6 +2,11 @@
 'use strict';
 if(window.top!==window.self||location.hostname!=='jaimesureda.com'||document.getElementById('js-consent'))return;
 const id='G-9YJS2E9CFT', key='js_consent_v1', en=document.documentElement.lang.startsWith('en')||location.pathname.endsWith('/tour.html'), ttl=15552000;
+// This per-origin preference is independent of analytics consent.
+const exclusionKey='js_ga_excluded_v1';
+function excluded(){
+ try{return localStorage.getItem(exclusionKey)==='1'}catch{return true}
+}
 const panel=document.createElement('aside');
 panel.id='js-consent';
 panel.setAttribute('aria-label',en?'Cookie settings':'Preferencias de cookies');
@@ -17,6 +22,10 @@ function button(parent,label,fn){
 const open=button(panel,en?'Cookie settings':'Configurar cookies',()=>{display(true);reject.focus()});
 const reject=button(row,en?'Reject':'Rechazar',()=>choose(false));
 button(row,en?'Accept':'Aceptar',()=>choose(true));
+const notice=document.createElement('a');
+notice.href='/excluir-visitas/';
+notice.textContent=en?'Analytics disabled for this browser':'Navegador excluido de Analytics';
+notice.style.cssText='display:block;text-align:center;font-size:13px;color:inherit;margin:6px auto';
 panel.append(box);document.body.append(panel);
 function display(show){
  panel.dataset.show=String(show);
@@ -38,6 +47,7 @@ function choose(yes){
  display(false);if(yes)start();else stop()
 }
 function start(){
+ if(excluded()){stop();return}
  if(active)return;active=true;window['ga-disable-'+id]=false;
  window.dataLayer=window.dataLayer||[];
  function tag(){window.dataLayer.push(arguments)}
@@ -49,12 +59,19 @@ function start(){
  tag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:ttl,cookie_update:false,page_location:url.href,page_referrer:ref});
  const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.append(script);
  document.addEventListener('click',e=>{
+ if(excluded()||window['ga-disable-'+id])return;
  const a=e.target.closest('a[href]');if(!a)return;
  const event=a.hostname==='wa.me'||a.hostname==='api.whatsapp.com'?'whatsapp_click':a.protocol==='mailto:'?'email_click':a.protocol==='tel:'?'phone_click':/\/(visita|tour)\.html$/.test(a.pathname)?'tour_3d_click':'';
  if(event)tag('event',event,{send_to:id});
  },true);
 }
-function sync(){let s=read();display(!s);if(s==='yes')start();else stop()}
-window.addEventListener('storage',e=>{if(e.key===key||!e.key)sync()});
+function sync(){
+ const blocked=excluded();
+ if(blocked)panel.prepend(notice);else notice.remove();
+ const s=read();
+ display(!s&&!blocked);
+ if(!blocked&&s==='yes')start();else stop();
+}
+window.addEventListener('storage',e=>{if(e.key===key||e.key===exclusionKey||!e.key)sync()});
 window.addEventListener('pageshow',e=>{if(e.persisted)sync()});sync();
 })();

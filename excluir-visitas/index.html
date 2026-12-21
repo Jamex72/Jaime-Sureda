@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Excluir mis visitas | Jaime Sureda</title>
+<style>body{background:#f8f6ef;color:#19392e;margin:0;font:17px/1.55 system-ui}main{max-width:34rem;margin:10vh auto;padding:24px}h1{font:2.3rem Georgia}button{background:#183c30;color:white;padding:14px 20px;border:0;border-radius:6px;cursor:pointer;font:inherit}a{color:inherit}small{letter-spacing:.14em}#status{font-weight:bold}</style>
+<main><small>JAIME SUREDA</small><h1>Mis visitas a la web</h1>
+<p>La exclusión impide que Google Analytics registre tus visitas y clics en jaimesureda.com desde este perfil del navegador. Se conserva hasta que la desactives o borres los datos del sitio.</p>
+<p id="status" role="status">Comprobando la configuración…</p>
+<button hidden id="toggle"></button>
+<p>Tu elección de cookies se mantiene. Si quitas la exclusión, se volverá a aplicar esa elección. Recarga las pestañas abiertas antes de seguir navegando.</p>
+<a href="/">Volver a la portada</a></main>
+<script>
+const key='js_ga_excluded_v1',label=document.querySelector('#status'),button=document.querySelector('#toggle');
+function render(){
+ try{
+ const off=localStorage.getItem(key)==='1';
+ label.textContent=off?'Exclusión activa en este navegador':'Exclusión desactivada en este navegador';
+ button.textContent=off?'Quitar exclusión':'Excluir mis visitas';
+ button.hidden=false;
+ button.onclick=()=>{
+ try{if(off)localStorage.removeItem(key);else localStorage.setItem(key,'1');render()}
+ catch{label.textContent='No se ha podido guardar la preferencia.'}
+ };
+ }catch{button.hidden=true;label.textContent='El navegador bloquea el almacenamiento del sitio.'}
+}
+addEventListener('pageshow',render);addEventListener('storage',render);render();
+</script></html>
